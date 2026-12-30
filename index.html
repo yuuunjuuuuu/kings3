@@ -735,6 +735,27 @@
   .docs a:last-child{ background:var(--brand-navy); border-color:var(--brand-navy); color:var(--on-dark); }
   .docs a:last-child:hover{ background:var(--navy-2); }
   @media (max-width:680px){ .docs li{ grid-template-columns:1fr 1fr; } .docs span{ text-align:right; } }
+
+  /* 인증등급 (단계별 / 분야별 펼침 목록) */
+  .cert-h{ font-size:1.12rem; font-weight:800; margin:1.8rem 0 .7rem; }
+  .cert-item{ margin:.65rem 0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; }
+  .cert-item summary{ cursor:pointer; list-style:none; display:grid; grid-template-columns:4rem 1fr 1.25rem; align-items:center; gap:.65rem;
+    padding:1.05rem; font-weight:700; }
+  .cert-item summary::-webkit-details-marker{ display:none; }
+  .cert-item summary:hover{ background:var(--accent-tint); }
+  .cert-item summary:focus-visible{ outline-offset:-3px; border-radius:var(--radius-sm); }
+  .cert-item summary span{ background:var(--brand-navy); color:var(--on-dark); text-align:center; padding:.3rem; border-radius:6px; font-size:.88rem; }
+  .cert-item summary::after{ content:"＋"; color:var(--accent-deep); }
+  .cert-item[open] > summary::after{ content:"−"; }
+  .cert-body{ border-top:1px solid var(--line); padding:1rem 1.25rem; font-size:.94rem; }
+  .cert-body p + p{ margin-top:.55rem; }
+  .cert-body b{ color:var(--accent-deep); margin-right:.65rem; }
+  .cert-note{ font-size:.93rem; }
+  .cert-note + .cert-note{ margin-top:.75rem; }
+  @media (max-width:600px){
+    .cert-item summary{ padding:.9rem .65rem; grid-template-columns:3.1rem 1fr 1rem; font-size:.95rem; }
+    .cert-body b{ display:block; }
+  }
 </style>
 
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -1400,25 +1421,59 @@
         </div>
 
         <div class="block" id="cert-tiers" data-spy hidden>
-          <h2>커리어멘토 인증</h2>
-          <p class="block-lead">기초 단계인 CM부터 전문 분야별 등급까지, KCDA 커리어멘토 인증 체계를 소개합니다.</p>
-          <div class="tier-card">
-            <div class="tier-head"><span class="tier-code">CM</span><span class="tier-name">KCDA 커리어멘토 — 기초 역량을 갖춘 커리어멘토</span></div>
-            <div class="tier-groups">
-              <div><b>인증 대상</b><ul><li>커리어멘토로 활동하고자 하는 사람</li></ul></div>
-              <div><b>응시 자격</b><ul><li>KCDA 기본교육 이수</li><li>세부 이수 기준은 확정 후 안내</li><li>윤리강령 동의</li></ul></div>
-              <div><b>평가 방법</b><ul><li>서류심사</li><li>필기시험</li><li>실무평가</li></ul></div>
-              <div><b>제출 서류</b><ul><li>응시원서</li><li>교육수료증</li><li>활동기록(있는 경우)</li></ul></div>
-              <div><b>인증 혜택</b><ul><li>KCDA 인증서 발급</li><li>인증마크 사용</li><li>회원 자격</li><li>전문위원 지원</li></ul></div>
+          <h2>커리어멘토 인증등급</h2>
+          <p class="block-lead">KCDA 커리어멘토 인증은 실무 경험과 지도 역량에 따른 단계별 인증과 멘토링 대상에 따른 분야별 인증으로 구분합니다.</p>
+          <h3 class="cert-h">단계별 인증</h3>
+          <details class="cert-item" open><summary><span>CM</span>커리어멘토</summary>
+            <div class="cert-body">
+              <p>개별 면담을 통해 참여자의 경험과 직업가치관을 파악하고 진로 목표와 실행 계획을 수립합니다.</p>
+              <p><b>응시 기준안</b>기본교육 이수 및 윤리강령 동의</p>
+              <p><b>실무평가</b>모의 면담에서 참여자의 의사를 확인하고 합의한 목표와 후속 과제를 기록하는 역량</p>
             </div>
-          </div>
-          <div class="g3" style="margin-top:1.2rem;">
-            <div class="tier-mini"><span class="tier-code">PCM</span><b>전문커리어멘토</b><p>다양한 현장에서 멘토링을 수행할 수 있는 전문가</p><div class="flow">CM 취득 → 실무경력 → 심층평가 → PCM</div></div>
-            <div class="tier-mini"><span class="tier-code">MCM</span><b>수석커리어멘토</b><p>교육, 심사, 강의 및 자문이 가능한 최고 등급</p><div class="flow">PCM → 강의 → 연구 → 심사 → MCM</div></div>
-            <div class="tier-mini"><span class="tier-code">YCM</span><b>청소년커리어멘토</b><p>청소년 대상 진로·역량 멘토링을 전문으로 하는 등급</p></div>
-            <div class="tier-mini"><span class="tier-code">UCM</span><b>대학커리어멘토</b><p>대학생 대상 커리어 멘토링을 전문으로 하는 등급</p></div>
-            <div class="tier-mini"><span class="tier-code">CCM</span><b>기업커리어멘토</b><p>기업 조직 및 인재개발을 전문으로 하는 등급</p></div>
-          </div>
+          </details>
+          <details class="cert-item"><summary><span>PCM</span>전문커리어멘토</summary>
+            <div class="cert-body">
+              <p>멘토링 사례를 분석하고 참여자의 수행 결과와 피드백에 따라 지도 계획을 조정합니다.</p>
+              <p><b>응시 기준안</b>CM 인증, 멘토링 실무 경력 및 심화교육 이수</p>
+              <p><b>실무평가</b>사례 발표와 질의응답을 통해 판단 근거와 지도 계획의 변경 사유를 설명하는 역량</p>
+            </div>
+          </details>
+          <details class="cert-item"><summary><span>MCM</span>수석커리어멘토</summary>
+            <div class="cert-body">
+              <p>멘토 양성 과정을 설계하고 사례 지도와 평가 기준 개발을 담당합니다.</p>
+              <p><b>응시 기준안</b>PCM 인증, 멘토 지도 경력 및 지도자교육 이수</p>
+              <p><b>실무평가</b>시범 강의와 구술평가를 통해 교육의 연구 근거 및 평가 기준을 제시하는 역량</p>
+            </div>
+          </details>
+          <h3 class="cert-h">분야별 인증</h3>
+          <p class="cert-note">청소년·대학·기업 분야는 활동 대상에 따라 선택하며, 분야 간 선후 관계는 없습니다.</p>
+          <details class="cert-item"><summary><span>YCM</span>청소년커리어멘토</summary>
+            <div class="cert-body">
+              <p>청소년의 발달 특성과 자기결정권을 고려하여 진로 탐색 활동을 설계합니다.</p>
+              <p><b>응시 기준안</b>CM 이상 인증 및 해당 분야 특화교육·지도 실습 이수</p>
+              <p><b>교육 영역</b>청소년 진로발달, 보호 절차 및 보호자 상담</p>
+              <p><b>실무평가</b>청소년과 보호자의 의견이 다른 경우 당사자의 의사를 확인하고 보호 절차를 적용하는 역량</p>
+            </div>
+          </details>
+          <details class="cert-item"><summary><span>UCM</span>대학커리어멘토</summary>
+            <div class="cert-body">
+              <p>대학생의 전공 및 비교과 경험을 직무 요건과 대조하고 진로 탐색 계획을 수립합니다.</p>
+              <p><b>응시 기준안</b>CM 이상 인증 및 해당 분야 특화교육·지도 실습 이수</p>
+              <p><b>교육 영역</b>직무 분석, AI 기반 진로 정보 검증 및 포트폴리오 지도</p>
+              <p><b>실무평가</b>자기평가와 실제 수행 경험을 대조하고 AI 추천 정보의 타당성을 채용 공고에 근거해 검토하는 역량</p>
+            </div>
+          </details>
+          <details class="cert-item"><summary><span>CCM</span>기업커리어멘토</summary>
+            <div class="cert-body">
+              <p>구성원의 경력개발 목표와 조직의 직무 요구를 조율하고 성장 과제를 구체화합니다.</p>
+              <p><b>응시 기준안</b>CM 이상 인증 및 해당 분야 특화교육·지도 실습 이수</p>
+              <p><b>교육 영역</b>조직 내 경력개발, 직무 면담 및 정보 보호</p>
+              <p><b>실무평가</b>면담에서 합의한 실행 과제와 비밀유지가 필요한 사항을 구분하는 역량</p>
+            </div>
+          </details>
+          <h3 class="cert-h">공통 심사 안내</h3>
+          <p class="cert-note">응시원서와 교육 이수 증빙을 바탕으로 응시 자격을 확인하며, 필기시험 및 실무평가 결과를 종합하여 인증 여부를 심사합니다. 정회원 가입과 심사위원 위촉은 별도 절차에 따릅니다.</p>
+          <p class="cert-note">등급별 응시 기준은 검토 중이며, 최종 적용 기준은 해당 시험 공고에서 안내합니다.</p>
         </div>
 
         <div class="block" id="cert-exam" data-spy hidden>
