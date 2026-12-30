@@ -736,6 +736,27 @@
   .docs a:last-child:hover{ background:var(--navy-2); }
   @media (max-width:680px){ .docs li{ grid-template-columns:1fr 1fr; } .docs span{ text-align:right; } }
 
+  /* 자격시험·심사위원 안내 */
+  #cert-exam, #cert-judge{ scroll-margin-top:95px; }
+  .k3nav{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:24px 0; }
+  .k3nav button, .k3pick{ font:inherit; font-weight:600; border:1px solid var(--line); border-radius:8px; padding:12px 5px; min-height:44px;
+    background:var(--surface); color:var(--accent-deep); cursor:pointer; }
+  .k3nav button:hover{ border-color:var(--accent-deep); background:var(--accent-tint); }
+  .k3nav button[aria-pressed=true]{ background:var(--brand-navy); border-color:var(--brand-navy); color:var(--on-dark); }
+  .k3pick{ max-width:100%; padding:10px; margin:6px 0; }
+  .k3area{ line-height:1.75; font-size:.95rem; word-break:keep-all; overflow-wrap:anywhere; }
+  .k3area h3{ margin:23px 0 10px; font-size:1.1rem; }
+  .k3list, .k3area details{ background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:10px 0 18px; }
+  .k3list div{ display:grid; grid-template-columns:130px 1fr; gap:10px; padding:15px 18px; }
+  .k3list div + div{ border-top:1px solid var(--line); }
+  .k3list dt, .k3area summary{ font-weight:700; color:var(--accent-deep); }
+  .k3list dd{ margin:0; }
+  .k3area details{ margin:8px 0; }
+  .k3area summary{ cursor:pointer; padding:14px 18px; }
+  .k3area details p{ padding:0 18px 14px; }
+  .k3area [hidden]{ display:none !important; }
+  @media (max-width:650px){ .k3list div{ grid-template-columns:1fr; gap:4px; } .k3nav button{ font-size:13px; padding:12px 1px; } }
+
   /* 인증등급 (단계별 / 분야별 펼침 목록) */
   .cert-h{ font-size:1.12rem; font-weight:800; margin:1.8rem 0 .7rem; }
   .cert-item{ margin:.65rem 0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; }
@@ -1479,13 +1500,43 @@
 
         <div class="block" id="cert-exam" data-spy hidden>
           <h2>자격시험</h2>
-          <p class="block-lead">자격시험 응시에 필요한 정보를 안내합니다.</p>
-          <div class="g4">
-            <div class="value-card"><b>응시안내</b><p>응시 자격, 접수 방법 등 세부 안내가 준비 중입니다.</p></div>
-            <div class="value-card"><b>시험일정</b><p>연간 시험 일정은 확정 후 공지될 예정입니다.</p></div>
-            <div class="value-card"><b>시험규정</b><p>시험 운영 규정이 정비되는 대로 게시됩니다.</p></div>
-            <div class="value-card"><b>FAQ</b><p>자주 묻는 질문은 추후 업데이트될 예정입니다.</p></div>
-          </div>
+<p class="block-lead">커리어멘토 자격시험은 멘토링에 필요한 전문 지식과 현장 실무 역량을 평가합니다.</p>
+<div class="k3area"><div class="k3nav" role="group" aria-label="자격시험 안내 항목"><button type="button" aria-controls="kx0" aria-pressed="true">응시안내</button><button type="button" aria-controls="kx1" aria-pressed="false">시험일정</button><button type="button" aria-controls="kx2" aria-pressed="false">시험규정</button><button type="button" aria-controls="kx3" aria-pressed="false">FAQ</button></div>
+<section id="kx0"><h3><label for="k3course">인증별 응시 안내</label></h3><select id="k3course" class="k3pick"><option>CM 커리어멘토</option><option>PCM 전문커리어멘토</option><option>MCM 수석커리어멘토</option><option>YCM 청소년커리어멘토</option><option>UCM 대학커리어멘토</option><option>CCM 기업커리어멘토</option></select>
+<div aria-live="polite"><div class="k3course"><dl class="k3list"><div><dt>응시 기준안</dt><dd>KCDA 기본교육 이수 및 윤리강령 동의</dd></div>
+<div><dt>추가 자료 예시</dt><dd>공통 서류에 한함</dd></div>
+</dl></div><div class="k3course" hidden><dl class="k3list"><div><dt>응시 기준안</dt><dd>CM 인증, 멘토링 실무 경력 및 심화교육 이수</dd></div>
+<div><dt>추가 자료 예시</dt><dd>활동 확인서 및 비식별 멘토링 사례</dd></div>
+</dl></div><div class="k3course" hidden><dl class="k3list"><div><dt>응시 기준안</dt><dd>PCM 인증, 멘토 지도 경력 및 지도자교육 이수</dd></div>
+<div><dt>추가 자료 예시</dt><dd>지도 확인서, 교육안, 연구자료 및 본인 기여 내역</dd></div>
+</dl></div><div class="k3course" hidden><dl class="k3list"><div><dt>응시 기준안</dt><dd>CM 이상 인증 및 청소년 분야 특화교육·지도 실습 이수</dd></div>
+<div><dt>추가 자료 예시</dt><dd>실습 확인서, 연령별 활동안 및 청소년 보호 절차표</dd></div>
+</dl></div><div class="k3course" hidden><dl class="k3list"><div><dt>응시 기준안</dt><dd>CM 이상 인증 및 대학 분야 특화교육·지도 실습 이수</dd></div>
+<div><dt>추가 자료 예시</dt><dd>실습 확인서, 직무 비교표 및 진로 설계안</dd></div>
+</dl></div><div class="k3course" hidden><dl class="k3list"><div><dt>응시 기준안</dt><dd>CM 이상 인증 및 기업 분야 특화교육·지도 실습 이수</dd></div>
+<div><dt>추가 자료 예시</dt><dd>실습 확인서, 경력개발 계획안 및 면담 내용 공유 범위 합의서 견본</dd></div>
+</dl></div></div>
+<p>최종 응시 자격과 제출 서류는 해당 시험 공고를 기준으로 합니다.</p><h3>공통 제출 서류</h3><p>응시원서, 교육 이수 확인서 및 윤리강령 준수 확인서</p>
+<p>사례 및 실습 자료에서는 성명, 연락처, 얼굴, 소속 등 참여자를 식별할 수 있는 정보를 삭제합니다.</p>
+<h3>응시 절차</h3><dl class="k3list"><div><dt>공고 확인</dt><dd>인증 분야별 응시 요건과 시험 방식, 장소 및 접수 방법을 확인합니다.</dd></div>
+<div><dt>서류 제출</dt><dd>공고에 지정된 경로로 응시원서와 증빙을 제출합니다.</dd></div>
+<div><dt>자격 심사</dt><dd>협회는 제출 자료를 검토하고 보완이 필요한 사항을 안내합니다.</dd></div>
+<div><dt>응시 확정</dt><dd>응시자는 개별 안내에 따라 본인 확인 절차와 준비물을 확인합니다.</dd></div>
+</dl></section>
+<section id="kx1" hidden><h3>시험 시행 일정</h3><p>현재 게시된 시험 일정이 없습니다. 확정된 일정은 자격시험 공고를 통해 안내합니다.</p><dl class="k3list"><div><dt>시행 공고</dt><dd>인증 분야, 응시 대상, 시험 방식과 장소를 공지합니다.</dd></div>
+<div><dt>원서 접수</dt><dd>서류 접수 및 보완 일정을 안내합니다. 편의 지원 신청은 공고에 명시된 절차에 따릅니다.</dd></div>
+<div><dt>시험 시행</dt><dd>응시 안내에 따라 필기시험과 실무평가를 진행합니다.</dd></div>
+<div><dt>결과 안내</dt><dd>평가 결과와 이의신청 방법을 응시자 본인에게 안내합니다.</dd></div>
+</dl><p>일정 변경 시 변경 전후의 일정과 사유를 공지합니다.</p></section>
+<section id="kx2" hidden><h3>시험규정 및 응시자 유의사항</h3><dl class="k3list"><div><dt>평가 영역</dt><dd>필기시험은 직업윤리, 메타인지, 커리어 디자인 및 분야별 전문 지식을 평가합니다. 실무평가는 의사소통, 판단 근거, 목표 설정 및 윤리적 대응을 중심으로 진행합니다.</dd></div>
+<div><dt>합격 기준</dt><dd>필기시험과 실무평가의 영역별 기준 및 종합 판정 기준은 해당 시험 공고를 따릅니다.</dd></div>
+<div><dt>본인 확인</dt><dd>공고에서 지정한 신분증을 지참하고 입실 기준을 준수합니다.</dd></div>
+<div><dt>자료 및 도구</dt><dd>허용된 자료와 도구만 사용할 수 있습니다. 별도 허가 없이 외부 생성형 AI 서비스를 이용할 수 없습니다.</dd></div>
+<div><dt>진행 장애</dt><dd>접속 장애나 진행 오류가 발생하면 즉시 감독자에게 알립니다. 운영 담당자는 영향 범위를 확인하고 후속 조치를 안내합니다.</dd></div>
+<div><dt>부정행위</dt><dd>대리응시, 문항 유출, 무단 녹화 등이 의심되는 경우 사실관계와 당사자의 소명을 검토합니다.</dd></div>
+<div><dt>이의신청</dt><dd>결과 안내에 명시된 경로로 접수번호, 해당 평가 항목과 신청 사유를 제출합니다. 재검토 시 평가 누락, 점수 산정 및 기준 적용 여부를 확인합니다.</dd></div>
+</dl></section>
+<section id="kx3" hidden><h3>자주 묻는 질문</h3><details><summary>교육 이수와 자격인증은 어떻게 구분됩니까?</summary><p>교육 이수는 과정 수료를 의미합니다. 자격인증은 응시 자격 확인과 필기시험, 실무평가 및 인증심사를 거쳐 결정됩니다.</p></details><details><summary>분야별 인증에 취득 순서가 있습니까?</summary><p>YCM·UCM·CCM은 대상 분야에 따라 구분합니다. 분야 간 선후 관계는 없으며, 각 분야의 응시 요건을 확인해야 합니다.</p></details><details><summary>외부 기관의 교육도 인정됩니까?</summary><p>해당 시험 공고에서 외부 교육을 인정하는 경우 교육과정과 이수 증빙 등 지정 자료를 제출합니다.</p></details><details><summary>멘토링 사례 제출 시 유의사항은 무엇입니까?</summary><p>본문과 첨부파일에서 참여자를 식별할 수 있는 정보를 삭제합니다. 구체적인 기관명과 직위의 조합도 확인합니다.</p></details><details><summary>시험 편의 지원은 어떻게 신청합니까?</summary><p>시험 공고에 안내된 신청 절차에 따라 필요한 지원 사항과 증빙을 제출합니다.</p></details><details><summary>평가 결과에 대한 이의신청은 어떻게 합니까?</summary><p>결과 통지에 명시된 기간 내에 접수번호와 검토를 요청하는 항목, 구체적인 사유를 제출합니다.</p></details><details><summary>수석커리어멘토 인증으로 심사위원에 위촉됩니까?</summary><p>심사위원은 별도의 선발과 위촉 절차를 거칩니다. 인증 취득만으로 심사 권한이 부여되지는 않습니다.</p></details></section></div>
         </div>
 
         <div class="block" id="cert-manage" data-spy hidden>
@@ -1501,11 +1552,15 @@
 
         <div class="block" id="cert-judge" data-spy hidden>
           <h2>심사위원</h2>
-          <p class="block-lead">KCDA 인증심사를 담당하는 심사위원 안내입니다.</p>
-          <div class="split2">
-            <div class="split-card"><b>심사위원 안내</b><p style="color:var(--ink-soft); font-size:.9rem;">심사위원 자격 요건과 역할 안내가 준비 중입니다.</p></div>
-            <div class="split-card"><b>심사위원 모집</b><p style="color:var(--ink-soft); font-size:.9rem;">모집 공고는 <a class="link-more" href="#/member/recruit">회원공간 &gt; 모집</a>에서 확인하실 수 있습니다.</p></div>
-          </div>
+<p class="block-lead">심사위원은 커리어멘토 인증기준에 따라 응시자의 실무 수행과 판단 근거를 평가합니다.</p>
+<div class="k3area"><h3>심사위원 선발 기준</h3><dl class="k3list"><div><dt>분야 전문성</dt><dd>해당 분야의 멘토링 실무, 교육 및 연구 경력과 주요 활동 내역을 검토합니다.</dd></div>
+<div><dt>평가 역량</dt><dd>공통 사례를 바탕으로 평가 기준을 일관되게 적용하고 판정 근거를 구체적으로 제시하는 능력을 확인합니다.</dd></div>
+<div><dt>독립성</dt><dd>직접 지도, 친족, 고용 등 공정성에 영향을 줄 수 있는 관계를 사전에 신고하고 해당 심사에서 회피합니다.</dd></div>
+</dl><h3>평가 원칙과 응시자 보호</h3><p>심사위원은 관찰한 수행 내용에 근거하여 독립적으로 평가합니다. 심사 자료는 배정된 범위에서만 열람하며 개인 보관이나 채용·영업 등 다른 목적으로의 이용을 금합니다.</p><p>응시자는 이해충돌이 우려되는 경우 구체적인 사유를 제시하여 심사위원 변경 검토를 요청할 수 있습니다.</p>
+<h3>심사위원 모집</h3><dl class="k3list"><div><dt>활동 분야</dt><dd>기초 면담, 전문 사례 분석, 멘토 지도, 청소년·대학·기업 분야 실무평가</dd></div>
+<div><dt>지원 자료</dt><dd>지원서, 경력 또는 연구 실적 증빙, 모의평가 의견서, 이해충돌 및 비밀유지 확인서 등 모집 공고에 지정된 자료</dd></div>
+<div><dt>선발 절차</dt><dd>자격 검토 → 모의평가 → 위촉 심의 → 평가 연수 및 배정</dd></div>
+</dl><a class="link-more" id="k3recruit" href="#/member/recruit">회원공간에서 모집 공고 확인 →</a></div>
         </div>
 
       </div>
@@ -2030,6 +2085,7 @@
         <div class="block" id="member-recruit" data-spy hidden>
           <h2>모집</h2>
           <p class="block-lead">KCDA와 함께 활동할 위원과 멘토를 모집합니다.</p>
+          <div class="k3area" id="k3judge" tabindex="-1"><h3>심사위원 모집</h3><p style="margin-bottom:20px">현재 게시된 심사위원 모집 공고가 없습니다.</p></div>
           <div class="split2">
             <div class="split-card"><b>전문/연구/교육위원 모집</b><p style="color:var(--ink-soft); font-size:.9rem;">전문위원, 연구위원, 교육위원 위촉 공고를 안내합니다.</p></div>
             <div class="split-card"><b>멘토 모집</b><p style="color:var(--ink-soft); font-size:.9rem;">커리어멘토(CM/PCM/MCM 등) 활동 멘토를 모집합니다.</p></div>
@@ -3601,11 +3657,25 @@
     if(!actionable) return;
     e.preventDefault();
     e.stopPropagation();
-    /* 교육·사업에서 누른 과정·연구·필터는 로그인 뒤 그대로 이어서 연다 */
-    pendingResume = actionable.closest('.route[data-route="programs"]') ? function(){ actionable.click(); } : null;
+    /* 교육·사업의 과정·연구·필터, 자격시험 탭, 심사위원 모집 링크는 로그인 뒤 그대로 이어서 연다 */
+    pendingResume = actionable.id === 'k3recruit' ? function(){ location.hash='#/member/recruit'; } : actionable.closest('.route[data-route="programs"], .k3nav') ? function(){ actionable.click(); } : null;
     openLoginModal();
   }, true);
 
+  /* 자격시험: 선택한 탭과 인증을 방문 기록에 담아 새로고침·뒤로가기에도 유지한다 */
+  (function(){
+    const nav = document.querySelectorAll('.k3nav button'), course = document.querySelector('#k3course');
+    function draw(){
+      const saved=history.state?.kcdaExam || [0,0];
+      nav.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===saved[0]));document.getElementById('kx'+i).hidden=i!==saved[0]});
+      course.selectedIndex=saved[1];
+      document.querySelectorAll('.k3course').forEach((v,i)=>v.hidden=i!==saved[1]);
+    }
+    function set(i){history.pushState({...history.state,kcdaExam:[i,course.selectedIndex]},'',location.href);draw()}
+    nav.forEach((b,i)=>b.onclick=()=>set(i));
+    course.onchange=()=>set(0);
+    addEventListener('popstate',draw);addEventListener('hashchange',draw);draw();
+  })();
   refreshAuthUI();
   goTo();
 })();
