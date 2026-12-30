@@ -3531,13 +3531,13 @@
 
   /* pre-launch preview: home screen itself stays visible, but any click on
      a link/button asks for login first (except the login/signup flow itself,
-     the 협회소개 section, and the featured home-page paper's view-only access) */
+     the 협회소개 section and its 운영안내 PDFs, and the featured home-page paper's view-only access) */
   document.addEventListener('click', function(e){
     if(!SITE_LOCKED || isLoggedIn()) return;
     var exempt = e.target.closest(
       '#loginModal, #signupModal, #loginOpenBtn, #gateLoginBtn, #gateSignupBtn, ' +
       '#loginOpenBtnMobile, #logoutBtn, #menuToggle, a.logo, ' +
-      'a[href^="#/about"], #paperCollabTrigger, #paperCollabPdfBtn, #homePaperBtn, #heroPromoBtn, ' +
+      'a[href^="#/about"], #about-ops .docs a, #paperCollabTrigger, #paperCollabPdfBtn, #homePaperBtn, #heroPromoBtn, ' +
       '#heroPrev, #heroNext, .hero-dot'
     );
     if(exempt) return;
@@ -3545,8 +3545,8 @@
     if(!actionable) return;
     e.preventDefault();
     e.stopPropagation();
-    /* 교육·사업에서 누른 과정·연구·필터와 운영안내 문서는 로그인 뒤 그대로 이어서 연다 */
-    pendingResume = actionable.closest('.route[data-route="programs"], #about-ops') ? function(){ actionable.click(); } : null;
+    /* 교육·사업에서 누른 과정·연구·필터는 로그인 뒤 그대로 이어서 연다 */
+    pendingResume = actionable.closest('.route[data-route="programs"]') ? function(){ actionable.click(); } : null;
     openLoginModal();
   }, true);
 
