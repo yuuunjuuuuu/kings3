@@ -724,6 +724,17 @@
     .compare-table td{ padding:.4rem 0 .6rem; }
     .compare-table .m-name{ display:block; font-weight:700; color:var(--ink); }
   }
+
+  /* 운영안내 문서 목록 (정관 / 운영규정 / 윤리강령) */
+  .docs{ list-style:none; border-top:2px solid var(--brand-navy); }
+  .docs li{ display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:.75rem; padding:1.2rem .5rem; border-bottom:1px solid var(--line); }
+  .docs span{ font-size:.82rem; color:var(--ink-soft); }
+  .docs a{ color:var(--accent-deep); border:1px solid var(--line); background:var(--surface); border-radius:7px; padding:.6rem .9rem;
+    text-align:center; font-size:.88rem; font-weight:700; transition:border-color .2s ease, background .2s ease; }
+  .docs a:hover{ border-color:var(--accent-deep); background:var(--accent-tint); }
+  .docs a:last-child{ background:var(--brand-navy); border-color:var(--brand-navy); color:var(--on-dark); }
+  .docs a:last-child:hover{ background:var(--navy-2); }
+  @media (max-width:680px){ .docs li{ grid-template-columns:1fr 1fr; } .docs span{ text-align:right; } }
 </style>
 
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -1105,9 +1116,10 @@
         <div class="block" id="about-ops" data-spy hidden>
           <h2>운영안내</h2>
           <p class="block-lead">협회 운영의 근거가 되는 정관과 규정을 안내합니다.</p>
-          <ul class="res-list">
-            <li class="res-item"><span class="res-tag">PDF</span><span class="name">KCDA 정관</span><span class="date">제작완료</span><button type="button" class="res-dl">다운로드 ↓</button></li>
-            <li class="res-item"><span class="res-tag">준비중</span><span class="name">협회 규정 및 윤리강령</span><span class="date">제작 중</span><span class="res-dl">게시 예정</span></li>
+          <ul class="docs">
+            <li><strong>정관</strong><span>PDF · 4쪽</span><a href="documents/KCDA_Charter.pdf" target="_blank" rel="noopener" aria-label="정관 PDF 열람 (새 창)">열람 ↗</a><a href="documents/KCDA_Charter.pdf" download aria-label="정관 PDF 다운로드">다운로드 ↓</a></li>
+            <li><strong>운영규정</strong><span>PDF · 3쪽</span><a href="documents/KCDA_Operations.pdf" target="_blank" rel="noopener" aria-label="운영규정 PDF 열람 (새 창)">열람 ↗</a><a href="documents/KCDA_Operations.pdf" download aria-label="운영규정 PDF 다운로드">다운로드 ↓</a></li>
+            <li><strong>윤리강령</strong><span>PDF · 3쪽</span><a href="documents/KCDA_Ethics.pdf" target="_blank" rel="noopener" aria-label="윤리강령 PDF 열람 (새 창)">열람 ↗</a><a href="documents/KCDA_Ethics.pdf" download aria-label="윤리강령 PDF 다운로드">다운로드 ↓</a></li>
           </ul>
         </div>
 
@@ -3533,8 +3545,8 @@
     if(!actionable) return;
     e.preventDefault();
     e.stopPropagation();
-    /* 교육·사업에서 누른 과정·연구·필터는 로그인 뒤 그대로 이어서 연다 */
-    pendingResume = actionable.closest('.route[data-route="programs"]') ? function(){ actionable.click(); } : null;
+    /* 교육·사업에서 누른 과정·연구·필터와 운영안내 문서는 로그인 뒤 그대로 이어서 연다 */
+    pendingResume = actionable.closest('.route[data-route="programs"], #about-ops') ? function(){ actionable.click(); } : null;
     openLoginModal();
   }, true);
 
