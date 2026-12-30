@@ -1,5 +1,6 @@
 *.pdf
 !papers/*.pdf
+!documents/*.pdf
 KCDA.jpg
 KCDA-1.png
 1.jpg
