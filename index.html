@@ -653,7 +653,7 @@
   .gate-panel p{ color:var(--ink-soft); font-size:.92rem; margin-bottom:1.4rem; }
   .gate-note{ margin-top:1.4rem; font-size:.8rem; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:1.2rem; }
 
-  /* ---------------- 교육·사업 탐색기 (청년교육 / 기업교육 / 외부 연구) ---------------- */
+  /* ---------------- 교육·사업 탐색기 (청년교육 / 기업교육 / 연구자료) ---------------- */
   .sub-h{ font-size:1rem; font-weight:800; margin:2.2rem 0 .9rem; }
   .finder{ margin-bottom:2.4rem; }
   .finder-head{ border-left:4px solid var(--accent); padding-left:1rem; margin-bottom:1.2rem; }
@@ -687,7 +687,6 @@
     background:var(--surface); color:var(--ink); }
   .finder-btn:hover{ border-color:var(--accent-deep); background:var(--accent-tint); }
   .finder-btn[aria-pressed="true"]{ border-color:var(--accent-deep); background:var(--accent-tint); color:var(--accent-deep); }
-  .finder-more{ margin-top:1rem; }
   .finder-note{ margin-top:1rem; font-size:.82rem; }
   .rel-link{ font-size:.8rem; font-weight:700; color:var(--accent-deep); line-height:1.5; }
   .rel-link:hover{ text-decoration:underline; text-underline-offset:3px; }
@@ -785,6 +784,29 @@
     #corpFinder .filter-btn{ padding:7px 10px; }
     #compareBar{ padding:10px; gap:6px; }
     #compareText{ overflow-wrap:anywhere; max-height:70px; overflow:auto; }
+  }
+
+  /* 연구사업 (KCDA 연구자료 목록) */
+  #programs-research{ scroll-margin-top:95px; }
+  #researchFinder{ margin:24px 0; }
+  #researchFinder input{ min-width:0; flex:1; }
+  #researchCards{ grid-template-columns:1fr; gap:14px; }
+  #researchCards article{ display:grid; grid-template-columns:106px 1fr; gap:8px 22px; align-items:center; padding:20px; background:var(--surface);
+    border:1px solid var(--line); border-radius:var(--radius); word-break:keep-all; overflow-wrap:anywhere; }
+  #researchCards article[hidden]{ display:none; }
+  #researchCards img{ grid-row:1/5; width:100%; height:auto; border:1px solid var(--line); }
+  #researchCards h4{ font-size:1.08rem; font-weight:800; line-height:1.48; }
+  #researchCards p{ font-size:.93rem; line-height:1.7; color:var(--ink-soft); }
+  #researchCards small{ color:var(--accent-deep); font-weight:700; }
+  #researchCards a{ justify-self:start; color:var(--accent-deep); font-weight:700; font-size:.9rem; padding:10px 0; }
+  #researchCards a:hover{ text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:650px){
+    #researchCards article{ grid-template-columns:66px 1fr; gap:9px 14px; padding:16px; }
+    #researchCards img{ grid-row:1/3; }
+    #researchCards h4{ font-size:1rem; }
+    #researchCards p, #researchCards a{ grid-column:1/-1; }
+    #researchFinder .filter-btn{ padding:7px 10px; }
+    #researchFinder .finder-tools{ gap:6px; }
   }
 
   /* 자격시험·심사위원 안내 */
@@ -1820,21 +1842,15 @@
 
         <div class="block" id="programs-research" data-spy hidden>
           <h2>연구사업</h2>
-          <p class="block-lead">커리어디자인 분야의 연구와 프로그램 개발을 수행합니다.</p>
-
+          <p class="block-lead">한국커리어디자인협회는 청년의 진로 탐색과 직무 적응에 관한 연구를 바탕으로 커리어 디자인 교육과 멘토링 프로그램을 개발합니다.</p>
           <div class="finder" id="researchFinder">
-            <div class="finder-head">
-              <h3>먼저 읽어볼 외부 연구</h3>
-              <p>메타인지, AI 시대, 회복탄력성을 다룬 외부 학술논문을 KCDA가 골라 요약했습니다. 협회가 수행한 연구가 아니며, 저자와 협회의 협력 관계를 뜻하지 않습니다.</p>
-            </div>
-            <div class="finder-tools" id="researchFilters" role="group" aria-label="외부 연구 주제별로 보기"></div>
-            <div class="finder-tools">
-              <input type="search" class="finder-search" id="researchSearch" placeholder="질문, 저자, 논문 제목으로 찾기" aria-label="외부 연구 검색" autocomplete="off">
-              <button type="button" class="filter-btn" id="researchResetBtn">검색 초기화</button>
-            </div>
+            <div class="finder-head"><h3>커리어 디자인 연구자료</h3>
+            <p>주제별 선행연구를 비교하고 교육 현장의 적용 방안을 제시한 문헌고찰 원고입니다.</p></div>
+            <div class="finder-tools" id="researchFilters" role="group" aria-label="문헌고찰 주제 선택"></div>
+            <div class="finder-tools"><input type="search" class="finder-search" id="researchSearch" placeholder="연구 제목 또는 주제어 검색" aria-label="문헌고찰 제목과 주제어 검색" autocomplete="off">
+            <button type="button" class="filter-btn" id="researchResetBtn">초기화</button></div>
             <p class="finder-status" id="researchStatus" role="status"></p>
             <div class="finder-grid" id="researchCards"></div>
-            <button type="button" class="btn btn-ghost finder-more" id="researchMoreBtn">외부 연구 더보기 (7편)</button>
           </div>
 
           <h3 class="sub-h">KCDA 연구 활동</h3>
@@ -1844,8 +1860,8 @@
             <div class="value-card"><b>공동연구</b><p>대학·기업·기관과의 공동연구를 추진합니다.</p></div>
           </div>
 
-          <h3 style="font-size:1rem; font-weight:800; margin:1.6rem 0 .8rem;">협회 자체 연구자료 — 청년 역량 모델</h3>
-          <p style="font-size:.86rem; color:var(--ink-soft); margin-bottom:1rem;">외부 학술지에 게재된 논문이 아닌, 협회가 자체적으로 정리한 역량 연구자료입니다. 전체 내용은 로그인한 회원만 확인하실 수 있습니다.</p>
+          <h3 style="font-size:1rem; font-weight:800; margin:1.6rem 0 .8rem;">청년 역량 모델 연구자료</h3>
+          <p style="font-size:.86rem; color:var(--ink-soft); margin-bottom:1rem;">KCDA 청년 역량 모델의 구성 요소와 직무 현장에서의 활용 방안을 다룬 협회 연구자료입니다.</p>
           <div class="paper-card-grid">
                                     <div class="paper-card">
               <div class="paper-card-top">
@@ -2438,7 +2454,7 @@
   </div>
 </div>
 
-<!-- ================= DETAIL MODAL (청년교육 / 기업교육 / 외부 연구 상세, 기업교육 비교) ================= -->
+<!-- ================= DETAIL MODAL (청년교육 / 기업교육 / 연구자료 상세, 기업교육 비교) ================= -->
 <div class="modal-backdrop" id="detailModal" hidden>
   <div class="modal detail-modal" id="detailModalInner" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <button type="button" class="modal-close" id="detailCloseBtn" aria-label="닫기">✕</button>
@@ -3351,7 +3367,7 @@
     }
   }
 
-  /* ---------------- 교육·사업 탐색기: 청년교육 / 기업교육 / 외부 연구 ----------------
+  /* ---------------- 교육·사업 탐색기: 청년교육 / 기업교육 / 연구자료 ----------------
      공개 가능한 항목만 둔다. 회차, 교육시간, 진행시간, 운영 기간은 이 데이터에 넣지 않는다. */
   var YOUTH_COURSES = [
     {
@@ -3539,20 +3555,50 @@
         "check": "참여자가 확인한 직무 정보와 후속 탐색 과제를 바탕으로 활동 내용을 검토합니다.",
         "question": "직무별 멘토링 사례에서 개인 경험과 일반화할 수 있는 직무 정보를 구분하여 활동안을 작성합니다."
     }
-];
-  var EXTERNAL_RESEARCH = [
-    {"id": "ext-01", "group": "메타인지", "question": "진로를 결정할 자신감은 어디에서 올까?", "authors": "김정임·조규판", "year": "2024", "journal": "한국교육학연구 30(4)", "title": "대학생의 진로메타인지와 진로결정자기효능감 간의 관계에서 직업가치관의 매개효과", "doi": "10.29318/ker.30.4.6", "method": "대학생 236명 설문", "finding": "진로에 관한 생각을 점검하는 능력과 진로 결정을 해낼 수 있다는 믿음 사이에서 내재적 직업가치관이 부분적인 매개 역할을 했다. 외재적 가치관에서는 같은 효과가 확인되지 않았다.", "limit": "설문에서 나타난 관계만으로 특정 교육의 효과나 인과관계를 단정할 수 없다.", "apply": "직무를 선택한 이유를 적고, 일 자체에서 얻는 만족과 보상·안정성 같은 조건을 구분해 본다. 두 직무의 조건이 같다면 어떤 일을 선택할까?", "related": "youth/metacognition-career-design", "featured": true},
-    {"id": "ext-02", "group": "AI 시대", "question": "AI가 제시한 답을 언제 다시 확인할까?", "authors": "Hao-Ping (Hank) Lee 외", "year": "2025", "journal": "ACM CHI 2025", "title": "The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers", "doi": "10.1145/3706598.3713778", "method": "지식근로자 319명 · 업무 사례 936건", "finding": "생성형 AI를 더 신뢰할수록 비판적으로 검토했다는 응답은 적었다. 반대로 해당 과업을 스스로 수행할 수 있다는 확신이 높을수록 비판적 사고를 했다는 응답은 많았다.", "limit": "자기보고 자료다. 사용자의 사고 능력이 장기적으로 저하됐는지를 측정한 연구는 아니다.", "apply": "AI가 추천한 직무의 요구 역량을 실제 채용 공고와 대조해 보자. 공고에서 확인되지 않는 주장은 어떤 자료로 더 확인할 수 있을까?", "related": "youth/ai-career-strategy", "featured": true},
-    {"id": "ext-03", "group": "회복탄력성", "question": "대학 신입생이 진로 변화에 적응하는 데 무엇이 중요할까?", "authors": "주소영·정연재", "year": "2024", "journal": "대학교양교육연구 9(2)", "title": "대학 신입생의 자기효능감, 회복탄력성, 진로결정도가 진로적응성에 미치는 영향", "doi": "10.23115/jlaeri.2024.09.02.95", "method": "국내 한 대학 신입생 273명 설문", "finding": "분석 모형에서 진로적응성을 설명하는 데 상대적 기여도가 가장 큰 변수는 진로확신이었다. 낙관성, 공감능력 등 회복탄력성과 관련된 요인도 모형에 포함됐다.", "limit": "한 대학의 신입생을 조사했다. 모든 청년에게 진로를 일찍 확정하라고 권할 근거로 쓰기 어렵다.", "apply": "진로 계획이 흔들렸던 장면에서 여전히 중요했던 목표와 변경 가능한 방법을 구분한다. 새 경로를 시도하려면 어떤 지원이 필요할까?", "related": "youth/resilience-career-redesign", "featured": true},
-    {"id": "ext-04", "group": "직무 적합성", "question": "나와 맞는 일터에서는 이직 의도가 낮을까?", "authors": "안종대·이동윤", "year": "2019", "journal": "한국심리학회지 산업 및 조직 32(2)", "title": "개인-환경 적합성과 직무관련 변수들과의 관계: 메타분석(Meta-Analysis)", "doi": "10.24230/kjiop.v32i2.107-134", "method": "국내 연구 51편 · 총 15,589명", "finding": "개인과 직무 또는 조직이 잘 맞는다고 평가될수록 직무만족과 조직몰입은 높고 이직 의도는 낮은 경향이 나타났다.", "limit": "이직 의도와 실제 퇴사는 구분해야 한다. 이 결과로 특정 기업의 채용 비용 절감액을 추정할 수 없다.", "apply": "신입 구성원과 리더가 각자 생각한 업무의 완료 조건을 비교한다. 차이는 맡은 일의 내용과 조직의 업무 방식 중 어디에서 생겼을까?", "related": "corp/onboarding", "featured": false},
-    {"id": "ext-05", "group": "커리어디자인", "question": "진로가 한 방향으로 이어지지 않아도 될까?", "authors": "Mark L. Savickas 외", "year": "2009", "journal": "Journal of Vocational Behavior 75(3)", "title": "Life designing: A paradigm for career construction in the 21st century", "doi": "10.1016/j.jvb.2009.04.004", "method": "국제 공동 이론 연구", "finding": "진로를 삶의 맥락과 함께 이해하는 설계 모형을 제시했다. 환경에 따라 달라지는 가능성, 비선형적인 변화, 다양한 관점과 개인의 반복되는 경험을 중요하게 다룬다.", "limit": "개념과 실천 모형을 제시한 논문이다. 특정 프로그램의 성과를 측정한 실험은 아니다.", "apply": "전공과 관련 없어 보이는 경험도 함께 펼쳐 놓고 반복해서 맡은 역할을 찾는다. 환경이 바뀌어도 계속 선택했던 일은 무엇인가?", "related": "youth/work-values", "featured": false},
-    {"id": "ext-06", "group": "메타인지", "question": "안다고 느끼는 것과 설명할 수 있는 것은 얼마나 다를까?", "authors": "Jeffrey D. Karpicke·Henry L. Roediger III", "year": "2008", "journal": "Science 319(5865)", "title": "The Critical Importance of Retrieval for Learning", "doi": "10.1126/science.1152408", "method": "외국어 어휘 학습 실험", "finding": "정답을 한 번 맞힌 뒤에도 계속 기억에서 꺼내 보는 연습은 이후 회상에 도움이 됐다. 참가자가 예상한 수행 수준과 실제 결과는 상관을 보이지 않았다.", "limit": "어휘 기억 과제의 결과다. 직무 수행 능력 전체로 확대하기는 어렵다.", "apply": "자료를 덮고 업무 절차를 동료에게 설명해 본다. 설명이 막힌 지점과 자신이 예상한 어려움은 얼마나 일치했을까?", "related": "corp/work-reflection", "featured": false},
-    {"id": "ext-07", "group": "AI 시대", "question": "AI로 작성한 업무 문서의 품질은 어떻게 달라질까?", "authors": "Shakked Noy·Whitney Zhang", "year": "2023", "journal": "Science 381(6654)", "title": "Experimental evidence on the productivity effects of generative artificial intelligence", "doi": "10.1126/science.adh2586", "method": "전문직 종사자 453명 무작위 배정 실험", "finding": "업무 글쓰기 과제에서 ChatGPT를 사용할 수 있었던 집단은 대조군보다 평균 소요 시간이 40% 짧았고 결과물의 품질 평가가 18% 높았다.", "limit": "정해진 글쓰기 과제의 집단 평균이다. 모든 직종과 실제 기업의 생산성에 같은 수치를 적용할 수 없다.", "apply": "초안 작성과 사실 검증을 분리해 평가한다. 초안이 빨리 나와도 담당자가 직접 확인해야 할 숫자와 출처는 무엇인가?", "related": "corp/generative-ai-review", "featured": false},
-    {"id": "ext-08", "group": "회복탄력성", "question": "회복탄력성 프로그램의 효과는 모두 같을까?", "authors": "Jenny J. W. Liu 외", "year": "2020", "journal": "Clinical Psychology Review 82", "title": "Comprehensive meta-analysis of resilience interventions", "doi": "10.1016/j.cpr.2020.101919", "method": "연구 268편 메타분석", "finding": "여러 개입 연구를 종합한 평균 효과는 통계적으로 유의했지만 연구별 차이가 컸다. 실무적으로 의미 있는 수준에 미치지 못한 결과도 있었다.", "limit": "대상과 평가 방법이 다양하다. 특정 참여자의 변화나 KCDA 교육 성과를 보장하지 않는다.", "apply": "개인이 조정할 수 있는 부담과 조직 차원의 자원이 필요한 상황을 구분한다. 업무 우선순위를 조정할 권한은 누구에게 있을까?", "related": "corp/change-resilience", "featured": false},
-    {"id": "ext-09", "group": "직무 적합성", "question": "일은 좋은데 팀이 맞지 않는다면?", "authors": "Amy L. Kristof-Brown 외", "year": "2005", "journal": "Personnel Psychology 58(2)", "title": "Consequences of Individuals’ Fit at Work: A Meta-Analysis of Person–Job, Person–Organization, Person–Group, and Person–Supervisor Fit", "doi": "10.1111/j.1744-6570.2005.00672.x", "method": "연구 172편 · 효과크기 836개", "finding": "직무, 조직, 팀, 상사와의 적합성을 나누어 입사 전 선택과 입사 후 태도·성과·이탈 관련 지표와의 관계를 종합했다. 적합성을 어떻게 정의하고 측정했는지도 함께 검토했다.", "limit": "여러 층위의 적합성을 단일한 개인 점수로 환산하는 근거로 삼기는 어렵다.", "apply": "직무 자체에 대한 질문과 팀의 협업 방식에 대한 질문을 따로 만든다. 같은 일을 다른 팀에서 한다면 무엇이 달라질까?", "related": "youth/job-fit", "featured": false},
-    {"id": "ext-10", "group": "커리어디자인", "question": "진로교육의 성과를 무엇으로 확인할까?", "authors": "Susan C. Whiston 외", "year": "2017", "journal": "Journal of Vocational Behavior 100", "title": "Effectiveness of career choice interventions: A meta-analytic replication and extension", "doi": "10.1016/j.jvb.2017.03.010", "method": "발표·미발표 연구 57편 메타분석", "finding": "진로 선택 지원의 평균 효과는 긍정적이었다. 비교한 결과 지표 가운데 진로결정 자기효능감에서 평균 효과크기가 가장 컸다.", "limit": "선택을 해낼 수 있다는 믿음과 취업 여부는 서로 다른 결과다. 평균 효과는 개별 강좌의 성과를 나타내지 않는다.", "apply": "참여자가 직무를 비교하는 근거를 설명하고 다음 행동을 스스로 정할 수 있는지 확인한다. 어떤 결정을 내리기 쉬워졌을까?", "related": "youth/job-mentoring", "featured": false}
   ];
-  var DETAIL_SETS = { youth: YOUTH_COURSES, corp: CORP_PROGRAMS, research: EXTERNAL_RESEARCH };
+  var KCDA_STUDIES = [
+    {
+        "id": "kcda-01",
+        "group": "메타인지",
+        "title": "진로메타인지와 직무 선택의 판단 근거",
+        "summary": "진로 선택의 확신과 그 판단을 뒷받침하는 경험을 구분하고, 선택 근거의 변화 과정을 기록하는 방안을 제시한다.",
+        "keywords": "진로메타인지, 직업가치관, 자기효능감, 판단 교정",
+        "pdf": "papers/KCDA-01.pdf"
+    },
+    {
+        "id": "kcda-02",
+        "group": "생성형 AI",
+        "title": "생성형 AI 활용 업무의 생산성과 검토 책임",
+        "summary": "생성형 AI를 활용한 문서 작성에서 초안의 품질과 최종 판단의 신뢰성을 구분하여 평가하는 기준을 제안한다.",
+        "keywords": "생성형 AI, 비판적 사고, 직무수행, 검증",
+        "pdf": "papers/KCDA-02.pdf"
+    },
+    {
+        "id": "kcda-03",
+        "group": "회복탄력성",
+        "title": "진로 전환기의 회복탄력성과 탐색 활동의 재개",
+        "summary": "진로계획 변경 이후 탐색을 재개하는 과정에서 개인의 대응과 환경적 지원을 구분해 기록하는 방안을 검토한다.",
+        "keywords": "회복탄력성, 진로적응성, 진로 전환, 환경 지원",
+        "pdf": "papers/KCDA-03.pdf"
+    },
+    {
+        "id": "kcda-04",
+        "group": "직무 적합성",
+        "title": "직무 적합성 판단에서 과업과 조직 환경의 구분",
+        "summary": "입직 전 직무 탐색과 입직 후 적응 면담에서 과업 요구와 조직 환경을 구분해 해석하는 절차를 제안한다.",
+        "keywords": "직무 적합성, 조직 적합성, 조직사회화, 직무분석",
+        "pdf": "papers/KCDA-04.pdf"
+    },
+    {
+        "id": "kcda-05",
+        "group": "커리어 디자인",
+        "title": "커리어 디자인에서 생애 경험의 해석과 진로 대안 검토",
+        "summary": "생애 경험에 대한 해석을 직무 선택의 가설로 구체화하고 후속 경험을 통해 재검토하는 절차를 제안한다.",
+        "keywords": "커리어 디자인, 생애설계, 진로상담, 대안 탐색",
+        "pdf": "papers/KCDA-05.pdf"
+    }
+];
+  var DETAIL_SETS = { youth: YOUTH_COURSES, corp: CORP_PROGRAMS, research: KCDA_STUDIES };
   var COMPARE_MAX = 3;
   var compareIds = [];
   var pendingResume = null; /* 로그인하면 이어서 할 동작 */
@@ -3683,41 +3729,30 @@
     });
   })();
 
-  /* 외부 연구: 처음에는 추천 3편만, 필터·검색·더보기를 쓰면 조건에 맞는 전체를 보여준다 */
+  /* 주제별 문헌고찰 */
   (function(){
-    var box = document.getElementById('researchCards'), status = document.getElementById('researchStatus');
-    var search = document.getElementById('researchSearch'), more = document.getElementById('researchMoreBtn');
-    var group = '전체', expanded = false;
-    EXTERNAL_RESEARCH.forEach(function(x){
-      box.appendChild(card('research', x, '외부 연구 · ' + x.group, x.question, x.authors + ' (' + x.year + ')',
-        [['연구 방법', x.method], ['게재지', x.journal]], '요약 보기'));
+    var box=document.getElementById('researchCards'), search=document.getElementById('researchSearch'), group='전체';
+    KCDA_STUDIES.forEach(function(x){
+      var a=el('article',''); a.dataset.id=x.id;
+      var img=el('img',''); img.src=x.pdf.replace('.pdf','.jpg'); img.alt='';
+      a.appendChild(img);
+      a.appendChild(el('small','',x.group+'　·　문헌고찰　·　5쪽　·　검토본'));
+      a.appendChild(el('h4','',x.title));
+      a.appendChild(el('p','',x.summary));
+      var btn=link('','연구자료 열람 →','#/programs/research/'+x.id);
+      btn.setAttribute('aria-label',x.title+' 열람'); a.appendChild(btn); box.appendChild(a);
     });
+    function norm(v){return v.toLowerCase().split(/\s+/).join('')}
     function draw(){
-      var q = search.value.trim().toLowerCase();
-      var narrowed = group !== '전체' || !!q;
-      var n = showCards(box, function(id){
-        var x = byId(EXTERNAL_RESEARCH, id);
-        if(group !== '전체' && x.group !== group) return false;
-        if(q && [x.question, x.title, x.authors, x.journal, x.year, x.group, x.finding, x.doi].join(' ').toLowerCase().indexOf(q) < 0) return false;
-        return narrowed || expanded || x.featured;
+      var n=showCards(box,function(id){
+        var x=byId(KCDA_STUDIES,id);
+        return (group==='전체'||group===x.group)&&norm([x.group,x.title,x.keywords].join(' ')).includes(norm(search.value));
       });
-      more.hidden = narrowed || expanded;
-      status.textContent = !narrowed && !expanded ? '추천 외부 연구 ' + n + '편'
-        : n ? '외부 연구 ' + n + '편' : '조건에 맞는 외부 연구가 없습니다. 검색어나 주제를 바꿔 보세요.';
+      document.getElementById('researchStatus').textContent=n?'문헌고찰 '+n+'편':'해당 조건에 일치하는 연구자료가 없습니다.';
     }
-    var select = buildFilters(document.getElementById('researchFilters'), EXTERNAL_RESEARCH, function(g){ group = g; draw(); });
-    search.addEventListener('input', draw);
-    more.addEventListener('click', function(){
-      expanded = true;
-      draw();
-      box.children[3].querySelector('a').focus();
-    });
-    document.getElementById('researchResetBtn').addEventListener('click', function(){
-      search.value = ''; group = '전체'; expanded = false;
-      select('전체');
-      draw();
-      search.focus();
-    });
+    var select=buildFilters(document.getElementById('researchFilters'),KCDA_STUDIES,function(g){group=g;draw()});
+    search.addEventListener('input',draw);
+    document.getElementById('researchResetBtn').onclick=function(){search.value='';group='전체';select(group);draw();search.focus()};
     draw();
   })();
 
@@ -3765,14 +3800,10 @@
       head('기업교육 · ' + x.group, x.title);
       add(detailRows([['교육 목적', x.issue], ['교육 대상', x.target], ['주요 교육 내용', x.intro], ['실습 내용', x.question], ['과정 산출물', x.output], ['현업 적용 기준', x.check]]));
     } else if(d.kind === 'research'){
-      head('외부 연구 · ' + x.group, x.question);
-      var doi = link('', x.title, 'https://doi.org/' + x.doi);
-      doi.target = '_blank';
-      doi.rel = 'noopener noreferrer';
-      add(detailRows([['논문', doi], ['저자·연도', x.authors + ' (' + x.year + ')'], ['게재지', x.journal], ['DOI', x.doi],
-        ['연구 방법', x.method], ['주요 결과', x.finding], ['해석의 범위', x.limit], ['교육 적용 제안', x.apply]]));
-      add(el('div', 'auth-note', '주요 결과와 해석의 범위는 KCDA가 요약했고, 교육 적용 제안은 KCDA의 해설입니다. 정확한 내용은 원문에서 확인해 주세요.'));
-      foot.appendChild(link('btn btn-ghost', '관련 과정: ' + courseTitle(x.related), '#/programs/' + x.related));
+      head('KCDA 연구자료 · '+x.group,x.title);
+      add(detailRows([['연구 구분','문헌고찰 · 검토본'],['연구 개요',x.summary],['주제어',x.keywords],['자료 형식','PDF · 5쪽']]));
+      var view=link('btn btn-primary','PDF 열람 ↗',x.pdf);view.target='_blank';view.rel='noopener';foot.appendChild(view);
+      var save=link('btn btn-ghost','PDF 다운로드',x.pdf);save.download=x.pdf.split('/').pop();foot.appendChild(save);
     } else {
       var picked = compareIds.map(function(id){ return byId(CORP_PROGRAMS, id); });
       var crit = [['분야','group'],['교육 목적','issue'],['교육 대상','target'],['주요 교육 내용','intro'],['실습 내용','question'],['과정 산출물','output'],['현업 적용 기준','check']];
